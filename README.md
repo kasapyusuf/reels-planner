@@ -1,3 +1,5 @@
+<img src="logo-192.png" alt="" width="72">
+
 # PulsePlan TR · Reels Planner
 
 [English](#english)
