@@ -1,5 +1,7 @@
 """Offline checks. Run from any directory with Python 3.9+ and Node.js 20+."""
 from html.parser import HTMLParser
+import base64
+import hashlib
 import json
 from pathlib import Path
 import struct
@@ -20,35 +22,25 @@ class Page(HTMLParser):
         super().__init__()
         self.ids = set()
         self.manifests = []
-        self.script = None
 
     def handle_starttag(self, tag, attrs):
         data = dict(attrs)
+        assert not any(name.startswith("on") for name in data), f"Inline listener on {tag}"
         if data.get("id"):
             assert data["id"] not in self.ids, f"Duplicate id: {data['id']}"
             self.ids.add(data["id"])
         src = data.get("href" if tag == "link" else "src")
         if tag == "script" and not src and data.get("type", "") in ("", "module", "text/javascript"):
-            self.script = []
+            raise AssertionError("Use a local script file")
         if not src or tag not in ("script", "img", "link"):
             return
-        if urlsplit(src).scheme or src.startswith("//"):
-            if tag == "script":
-                assert src.startswith("https://") and data.get("integrity", "").startswith("sha")
-                assert data.get("crossorigin") == "anonymous"
-            return
+        assert not urlsplit(src).scheme and not src.startswith("//"), "Only local assets are allowed"
         file = local(src)
+        if tag == "script" and src.startswith("vendor/"):
+            digest = base64.b64encode(hashlib.sha512(file.read_bytes()).digest()).decode()
+            assert data.get("integrity") == "sha512-" + digest, f"Vendor checksum mismatch: {src}"
         if data.get("rel") == "manifest":
             self.manifests.append(json.loads(file.read_text(encoding="utf-8-sig")))
-
-    def handle_data(self, data):
-        if self.script is not None:
-            self.script.append(data)
-
-    def handle_endtag(self, tag):
-        if tag == "script" and self.script is not None:
-            subprocess.run(["node", "--check"], input="".join(self.script), text=True, check=True)
-            self.script = None
 
 
 def main():
@@ -58,6 +50,8 @@ def main():
         page.close()
         if html.name == "index.html":
             assert len(page.manifests) == 1
+            source = html.read_text(encoding="utf-8-sig")
+            assert 'Content-Security-Policy' in source and "script-src 'self';" in source
             manifest = page.manifests[0]
             assert local(manifest["start_url"]) == html
             sizes = set()

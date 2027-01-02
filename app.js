@@ -729,6 +729,7 @@ async function importState(event) {
   input.value = "";
   let plan;
   try {
+    if (!file.size || file.size > 12 * 1024 * 1024) throw new Error("Invalid plan size");
     plan = parsePlan(await file.text());
   } catch {
     alert("Dosya okunamadı veya geçerli bir plan içermiyor. Mevcut planınız değişmedi.");

@@ -22,7 +22,7 @@ python3 -m http.server 8081 --bind 127.0.0.1
 
 Plan bu tarayıcıda saklanır. Ekip üyeleri görev atamak için kullanılır. Cihazlar arasında otomatik eşitleme veya sosyal medyada otomatik yayınlama yoktur.
 
-**JSON Dışa Aktar** ile yedek alın. **JSON İçe Aktar** dosyayı kontrol eder ve üye ile görev sayılarını gösterir. İçe aktarma ve **Demoyu Sıfırla** işlemleri onayınızdan sonra mevcut planın yerini alır. Yalnızca güvendiğiniz dosyaları açın. Şifrelenmemiş yedekler ekip bilgilerini ve içerik notlarını da içerir.
+**JSON Dışa Aktar** ile yedek alın. **JSON İçe Aktar** dosyayı kontrol eder ve üye ile görev sayılarını gösterir. İçe aktarma ve **Demoyu Sıfırla** işlemleri onayınızdan sonra mevcut planın yerini alır. Yalnızca güvendiğiniz dosyaları açın. İçe aktarım sınırı 12 MiB. Şifrelenmemiş yedekler ekip bilgilerini ve içerik notlarını da içerir.
 
 ## English
 
@@ -36,4 +36,4 @@ Run the Python 3 command above from the project directory and [open the planner]
 
 The plan stays in this browser. Assignments are labels within the plan. The app has no live team sync or social publishing integration.
 
-Use **JSON Dışa Aktar** to save a copy before importing a file or resetting the demo. Import checks the file and shows the member and task counts. Both actions ask for confirmation before replacing your current plan. Import only trusted files. Backups include team details and content notes in plain text.
+Use **JSON Dışa Aktar** to save a copy before importing a file or resetting the demo. Import checks the file and shows the member and task counts. Both actions ask for confirmation before replacing your current plan. Import only trusted files up to 12 MiB. Backups include team details and content notes in plain text.

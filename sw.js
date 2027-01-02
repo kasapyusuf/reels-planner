@@ -1,6 +1,6 @@
 // Only cache this app's public static files, including when hosted in a subdirectory.
 const PREFIX = 'reels-planner:' + self.registration.scope + ':';
-const CACHE_NAME = PREFIX + 'v1';
+const CACHE_NAME = PREFIX + 'privacy-2';
 const ASSETS = [
     './',
     './app.js',
